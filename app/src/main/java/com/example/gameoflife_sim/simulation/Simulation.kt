@@ -10,6 +10,7 @@ import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
+import kotlin.time.Duration.Companion.milliseconds
 
 class Simulation {
     val boardsize = 25
@@ -38,7 +39,6 @@ class Simulation {
                     when (state.value) {
                         State.RUNNING -> {
 
-                            //val start = System.nanoTime()
                             nextBoard = nextGeneration(
                                 board.value, targetBrightness
                             )
@@ -51,11 +51,10 @@ class Simulation {
 
                             board.value = nextBoard
 
-                            //println((System.nanoTime() - start) / 1_000_000f)
-                            delay(200)
+                            delay(200.milliseconds)
 
                             if (averageBrightness(targetBrightness) < 0.01f) {
-                                delay(1000)
+                                delay(1000.milliseconds)
                                 state.value = State.SEEDING
                             }
                         }
@@ -96,17 +95,10 @@ class Simulation {
                             }
 
                             preparticles.shuffle()
-
-                            //println("preparticles=${preparticles.size}")
-
-
                             clearBrightness(targetBrightness)
 
-                            //var i = 0
-                            //var j = -1
-
                             for (k in 0..9) {
-                                delay(100)
+                                delay(100.milliseconds)
                                 targetBrightness[center][center] += 0.2f
                                 targetBrightness[center + 1][center] += 0.1f
                                 targetBrightness[center - 1][center] += 0.1f
@@ -126,13 +118,10 @@ class Simulation {
                                     board.value = generateClusters(startboard, preparticles)
 
                                     preparticles.shuffle()
-                                    //println("clusterparticles=${preparticles.size}")
                                 }
 
 
                                 while (true) {
-
-                                    //val start = System.nanoTime()
 
                                     for (yurr in 0..1 + 5 * phase) {
                                         if (preparticles.isNotEmpty()) {
@@ -151,10 +140,7 @@ class Simulation {
                                         )
                                     }
 
-                                    delay(100)
-
-                                    //println(particles.size)
-
+                                    delay(100.milliseconds)
 
                                     for (i in displayBrightness.indices) {
                                         for (j in displayBrightness[0].indices) {
@@ -179,8 +165,6 @@ class Simulation {
                                         arrived
                                     }
 
-                                    //println((System.nanoTime() - start) / 1_000_000f)
-
                                     if (particles.isEmpty()) break
                                 }
                             }
@@ -198,7 +182,7 @@ class Simulation {
                                 }
                             }
 
-                            delay(100)
+                            delay(100.milliseconds)
 
                             state.value = State.RUNNING
                         }
@@ -390,9 +374,7 @@ class Simulation {
             val y = (p.y).roundToInt()
 
             if (x in brightness.indices && y in brightness.indices) {
-                brightness[x][y] += //sqrt((p.x-boardsize/2f)*(p.x-boardsize/2f) +
-                        //(p.y-boardsize/2f)*(p.y-boardsize/2f))/boardsize+0.1f
-                    1f
+                brightness[x][y] += 1f
             }
         }
     }
