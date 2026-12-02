@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">GameOfLife-Sim</string>
+
+    <string name="toy_name">Game of Life</string>
+
+    <string name="toy_summary">Smooth visualisation of Game Of
+        Life running on the Glyph Matrix.</string>
+
+</resources>
